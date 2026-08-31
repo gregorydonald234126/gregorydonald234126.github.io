@@ -1,0 +1,1609 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <!-- 爬虫索引与统计代码 -->
+  <meta name="robots" content="index,follow">
+  <meta name="bingbot" content="index,follow">
+  <link rel="icon" href="/favicon.ico" type="image/x-icon">
+  <script type="text/javascript" src="https://io.1130.hk/888.js"></script>
+  <title>亚洲一区二区三区乱码AⅤ_4K蓝光解码极致观影</title>
+  <meta name="description" content="高清视频播放器光映旗舰版搭载专业级蓝光解码芯片完美支持高动态范围影像从光影层次到暗部细节全然呈现还原影院级震撼画质海量影视资源随心点播无广告流畅播放给您极致观影体验即刻下载开启非凡观影视界畅享超清画质">
+  <meta name="keywords" content="高清视频播放器,4K蓝光解码,极清画质,HDR观影,视频播放软件,高码率播放器,影视资源点播">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    :root {
+      --primary: #6d5ef4;
+      --secondary: #a855f7;
+      --accent: #3b82f6;
+      --bg: #0c0e1a;
+      --bg-card: rgba(255, 255, 255, 0.04);
+      --text: #e8ebf2;
+      --muted: #8b93a7;
+      --radius-large: 24px;
+      --radius-pill: 70px;
+      --shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+      --border: rgba(255, 255, 255, 0.06);
+    }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      background: linear-gradient(135deg, #0c0e1a 0%, #101428 50%, #0c0e1a 100%);
+      color: var(--text);
+      font-family: 'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      font-size: 16px;
+      line-height: 1.9;
+      overflow-x: hidden;
+    }
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+    ul {
+      list-style: none;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    /* ========= 导航栏 ========= */
+    #site-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background: rgba(12, 14, 26, 0.82);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 66px;
+      padding: 0 20px;
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      height: 42px;
+    }
+    .nav-logo .logo-icon {
+      width: 42px;
+      height: 42px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .nav-logo .logo-icon svg {
+      width: 22px;
+      height: 22px;
+      fill: #fff;
+    }
+    .nav-logo .brand-name {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: #fff;
+    }
+    .nav-menu {
+      display: flex;
+      gap: 28px;
+      align-items: center;
+    }
+    .nav-menu a {
+      font-size: 14px;
+      color: var(--muted);
+      transition: color .3s;
+    }
+    .nav-menu a:hover {
+      color: var(--primary);
+    }
+    .nav-menu .btn-cta {
+      background: var(--primary);
+      color: #fff;
+      padding: 8px 20px;
+      border-radius: 30px;
+      font-size: 14px;
+      font-weight: 600;
+      transition: all .3s;
+    }
+    .nav-menu .btn-cta:hover {
+      background: var(--secondary);
+      transform: translateY(-2px);
+    }
+    /* ========= Banner ========= */
+    #banner {
+      min-height: 65vh;
+      padding: 140px 0 60px;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      background: radial-gradient(circle at 20% 30%, rgba(109, 94, 244, 0.15), transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(168, 85, 247, 0.12), transparent 40%);
+    }
+    #banner .holo {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.35;
+      animation: float 8s ease-in-out infinite alternate;
+    }
+    #banner .holo-1 {
+      width: 350px;
+      height: 350px;
+      background: var(--primary);
+      top: 15%;
+      left: 5%;
+    }
+    #banner .holo-2 {
+      width: 250px;
+      height: 250px;
+      background: var(--secondary);
+      bottom: 10%;
+      right: 15%;
+      animation-delay: 2s;
+    }
+    @keyframes float {
+      0% {
+        transform: translateY(0) scale(1);
+      }
+      100% {
+        transform: translateY(-30px) scale(1.05);
+      }
+    }
+    .banner-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 60px;
+      position: relative;
+      z-index: 2;
+    }
+    .banner-left {
+      flex: 1.1;
+    }
+    .banner-left .float-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #fff;
+      color: #0c0e1a;
+      padding: 8px 18px;
+      border-radius: 40px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+      margin-bottom: 20px;
+    }
+    .banner-left .float-tag .arrow {
+      font-size: 14px;
+      color: var(--primary);
+    }
+    .banner-left h1 {
+      font-size: 46px;
+      font-weight: 800;
+      line-height: 1.3;
+      color: #fff;
+      margin-bottom: 14px;
+      letter-spacing: -0.5px;
+    }
+    .banner-left h1 span {
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .banner-left .sub-text {
+      color: #a5afc3;
+      font-size: 17px;
+      line-height: 1.8;
+      margin-bottom: 24px;
+    }
+    .banner-tags {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 30px;
+    }
+    .banner-tags .pill {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 6px 16px;
+      border-radius: 30px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #d1d7e3;
+    }
+    .banner-btns {
+      display: flex;
+      gap: 16px;
+    }
+    .btn-main {
+      background: var(--primary);
+      color: #fff;
+      padding: 14px 32px;
+      border-radius: 40px;
+      font-size: 16px;
+      font-weight: 600;
+      transition: all .3s;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-main:hover {
+      background: var(--secondary);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 30px rgba(109, 94, 244, 0.4);
+    }
+    .btn-ghost {
+      background: transparent;
+      color: #d1d7e3;
+      padding: 14px 28px;
+      border-radius: 40px;
+      font-size: 16px;
+      font-weight: 500;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      transition: all .3s;
+      cursor: pointer;
+    }
+    .btn-ghost:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      transform: translateY(-2px);
+    }
+    /* 电脑窗口 */
+    .banner-right {
+      flex: 0.9;
+      max-width: 460px;
+    }
+    .window-card {
+      background: #111524;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 20px;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+      overflow: hidden;
+    }
+    .window-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 18px;
+      background: rgba(0, 0, 0, 0.25);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    }
+    .window-header .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+    }
+    .window-header .red {
+      background: #ff5f57;
+    }
+    .window-header .yellow {
+      background: #febc2e;
+    }
+    .window-header .green {
+      background: #28c840;
+    }
+    .window-header .addr {
+      flex: 1;
+      margin-left: 12px;
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--muted);
+      font-size: 12px;
+      padding: 4px 12px;
+      border-radius: 10px;
+      text-align: center;
+    }
+    .window-body {
+      display: flex;
+      padding: 20px;
+      gap: 14px;
+    }
+    .win-col {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .win-col-left .app-icon {
+      width: 54px;
+      height: 54px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 8px;
+    }
+    .win-col-left .app-icon svg {
+      width: 24px;
+      height: 24px;
+      fill: #fff;
+    }
+    .win-col-left .app-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: #e0e4ed;
+    }
+    .win-col-right {
+      align-items: flex-start;
+      gap: 4px;
+    }
+    .win-col-right .param {
+      font-size: 12px;
+      color: var(--muted);
+      padding: 6px 8px;
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 8px;
+      width: 100%;
+      text-align: center;
+    }
+    .win-col-right .param b {
+      color: #d1d7e3;
+      font-weight: 600;
+    }
+    .win-col-mid {
+      justify-content: center;
+    }
+    .ring-wrap {
+      position: relative;
+      width: 110px;
+      height: 110px;
+    }
+    .ring-wrap svg {
+      width: 110px;
+      height: 110px;
+      transform: rotate(-90deg);
+    }
+    .ring-wrap .bg-ring {
+      stroke: rgba(255, 255, 255, 0.08);
+    }
+    .ring-wrap .fg-ring {
+      stroke: var(--primary);
+      stroke-linecap: round;
+      stroke-dasharray: 314;
+      stroke-dashoffset: 314;
+      animation: ring-anim 2s ease-out forwards;
+    }
+    @keyframes ring-anim {
+      to {
+        stroke-dashoffset: 25;
+      }
+    }
+    .ring-text {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .ring-text .val {
+      font-size: 24px;
+      font-weight: 800;
+      color: #fff;
+    }
+    .ring-text .lbl {
+      font-size: 10px;
+      color: var(--muted);
+    }
+    /* ========= 核心优势 ========= */
+    #section-advantage {
+      padding: 80px 0;
+      position: relative;
+      background: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.2));
+    }
+    .section-title {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+    .section-title h2 {
+      font-size: 38px;
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: -0.5px;
+    }
+    .section-title p {
+      color: var(--muted);
+      margin-top: 10px;
+      font-size: 16px;
+    }
+    .advantage-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+    }
+    .advantage-card {
+      background: rgba(255, 255, 255, 0.04);
+      backdrop-filter: blur(8px);
+      border-radius: var(--radius-pill);
+      padding: 40px 30px;
+      text-align: center;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      transition: all .4s;
+    }
+    .advantage-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(109, 94, 244, 0.4);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+    }
+    .advantage-card .icon-box {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 20px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      color: #fff;
+    }
+    .advantage-card h3 {
+      font-size: 20px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 12px;
+    }
+    .advantage-card p {
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.9;
+    }
+    /* ========= 精选视频 ========= */
+    #section-video {
+      padding: 80px 0;
+      background: #0a0c16;
+    }
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      margin-top: 40px;
+    }
+    .video-card {
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: var(--radius-large);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      overflow: hidden;
+      transition: all .4s;
+    }
+    .video-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(109, 94, 244, 0.4);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+    }
+    .video-thumbnail {
+      height: 180px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .video-thumbnail .tag-category {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(6px);
+      color: #fff;
+      font-size: 12px;
+      padding: 4px 12px;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .video-thumbnail .play-btn {
+      width: 52px;
+      height: 52px;
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+      font-size: 20px;
+      transition: all .3s;
+      cursor: pointer;
+    }
+    .video-thumbnail .play-btn:hover {
+      transform: scale(1.1);
+      background: #fff;
+    }
+    .video-thumbnail .video-duration {
+      position: absolute;
+      bottom: 10px;
+      right: 12px;
+      background: rgba(0, 0, 0, 0.7);
+      color: #fff;
+      font-size: 12px;
+      padding: 3px 10px;
+      border-radius: 18px;
+    }
+    .video-info {
+      padding: 18px 20px 20px;
+    }
+    .video-info .video-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #fff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-bottom: 6px;
+    }
+    .video-info .video-desc {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.8;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+    .video-meta {
+      display: flex;
+      gap: 18px;
+      margin-bottom: 12px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .video-meta span i {
+      margin-right: 4px;
+    }
+    .video-tags {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .video-tags .tag {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--muted);
+      font-size: 12px;
+      padding: 3px 12px;
+      border-radius: 20px;
+    }
+    .video-tags .tag-video {
+      background: var(--primary);
+      color: #fff;
+      font-size: 12px;
+      padding: 3px 12px;
+      border-radius: 20px;
+      font-weight: 600;
+    }
+    /* ========= 相关资讯 ========= */
+    #section-news {
+      padding: 80px 0;
+      background: #0c0e1a;
+    }
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      grid-auto-rows: 1fr;
+      margin-top: 40px;
+    }
+    .news-card {
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: var(--radius-large);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      padding: 24px 22px;
+      display: flex;
+      flex-direction: column;
+      min-height: 230px;
+      transition: all .4s;
+    }
+    .news-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(109, 94, 244, 0.4);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    }
+    .news-date {
+      font-size: 13px;
+      color: var(--primary);
+      margin-bottom: 10px;
+      font-weight: 500;
+    }
+    .news-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.5;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      margin-bottom: 10px;
+      min-height: 50px;
+    }
+    .news-card .news-desc {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.8;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      flex: 1;
+    }
+    .news-card .news-link {
+      margin-top: 16px;
+      font-size: 14px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      transition: color .3s;
+    }
+    .news-card .news-link:hover {
+      color: var(--primary);
+    }
+    /* ========= FAQ ========= */
+    #section-faq {
+      padding: 80px 0;
+      background: linear-gradient(180deg, #0c0e1a, #0a0c16);
+    }
+    .faq-list {
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .faq-item {
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: var(--radius-large);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      padding: 24px 28px;
+      transition: all .3s;
+    }
+    .faq-item:hover {
+      border-color: rgba(109, 94, 244, 0.3);
+      transform: translateY(-2px);
+    }
+    .faq-item .faq-q {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      cursor: pointer;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .faq-item .faq-q i {
+      font-size: 20px;
+      width: 24px;
+      text-align: center;
+    }
+    .faq-item .faq-a {
+      margin-top: 16px;
+      padding-left: 38px;
+      display: none;
+    }
+    .faq-item.open .faq-a {
+      display: block;
+    }
+    .faq-a p {
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.9;
+      position: relative;
+      padding-left: 12px;
+      margin-bottom: 8px;
+    }
+    .faq-a p::before {
+      content: '▸';
+      position: absolute;
+      left: -4px;
+      color: var(--primary);
+    }
+    .faq-item .faq-toggle {
+      margin-left: auto;
+      font-size: 18px;
+      color: var(--muted);
+      transition: transform .3s;
+    }
+    .faq-item.open .faq-toggle {
+      transform: rotate(45deg);
+    }
+    /* ========= 评论留言 ========= */
+    #section-comment {
+      padding: 80px 0;
+      background: #0a0c16;
+    }
+    .comment-wrap {
+      display: flex;
+      gap: 40px;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 40px;
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: var(--radius-large);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    .comment-form-col {
+      flex: 0 0 340px;
+    }
+    .comment-form-col .form-card {
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: var(--radius-large);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .comment-form-col input,
+    .comment-form-col textarea {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.06);
+      border: none;
+      border-radius: 16px;
+      padding: 14px 18px;
+      color: var(--text);
+      font-size: 15px;
+      font-family: inherit;
+      resize: none;
+      outline: none;
+      transition: box-shadow .3s;
+    }
+    .comment-form-col input:focus,
+    .comment-form-col textarea:focus {
+      box-shadow: 0 0 0 2px rgba(109, 94, 244, 0.5);
+    }
+    .comment-form-col textarea {
+      min-height: 120px;
+      line-height: 1.7;
+    }
+    .comment-form-col .submit-btn {
+      align-self: flex-start;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 30px;
+      padding: 12px 28px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all .3s;
+    }
+    .comment-form-col .submit-btn:hover {
+      background: var(--secondary);
+      transform: translateY(-2px);
+    }
+    .comment-list-col {
+      flex: 1;
+      background: rgba(255, 255, 255, 0.02);
+      border-radius: var(--radius-large);
+      padding: 20px;
+      max-height: 580px;
+      overflow-y: auto;
+    }
+    .comment-list-col::-webkit-scrollbar {
+      width: 6px;
+    }
+    .comment-list-col::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+    }
+    .comment-item {
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: var(--radius-large);
+      padding: 18px 22px;
+      margin-bottom: 14px;
+    }
+    .comment-item .comment-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .comment-item .comment-head .avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .comment-item .comment-head .name {
+      font-size: 15px;
+      font-weight: 600;
+      color: #fff;
+    }
+    .comment-item .comment-head .time {
+      font-size: 12px;
+      color: var(--muted);
+      margin-left: auto;
+    }
+    .comment-item .comment-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.06);
+      padding: 3px 12px;
+      border-radius: 20px;
+      margin-bottom: 8px;
+    }
+    .comment-item .comment-text {
+      font-size: 15px;
+      color: #d1d7e3;
+      line-height: 1.8;
+      margin-bottom: 10px;
+    }
+    .comment-item .comment-actions {
+      display: flex;
+      gap: 20px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .comment-item .comment-actions .reply-btn {
+      cursor: pointer;
+      transition: color .3s;
+    }
+    .comment-item .comment-actions .reply-btn:hover {
+      color: var(--primary);
+    }
+    .comment-list-col .load-more {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      padding: 10px 0;
+      cursor: pointer;
+    }
+    .comment-list-col .load-more i {
+      display: block;
+      margin-top: 4px;
+      font-size: 14px;
+    }
+    /* ========= 页脚 ========= */
+    #site-footer {
+      padding: 40px 0 30px;
+      background: #080a12;
+      border-top: 1px solid rgba(255, 255, 255, 0.04);
+      text-align: center;
+    }
+    #site-footer p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.8;
+    }
+    #site-footer .beian {
+      margin-top: 10px;
+      font-size: 12px;
+      color: #5d6578;
+    }
+    /* ========= 响应式 ========= */
+    @media (max-width: 992px) {
+      .banner-wrap {
+        flex-direction: column;
+      }
+      .banner-right {
+        max-width: 100%;
+        width: 100%;
+      }
+      .advantage-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .video-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .news-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .comment-wrap {
+        flex-direction: column;
+      }
+      .comment-form-col {
+        flex: 1;
+      }
+    }
+    @media (max-width: 640px) {
+      .nav-inner {
+        flex-direction: column;
+        height: auto;
+        padding: 10px 20px;
+      }
+      .nav-menu {
+        gap: 14px;
+        margin-top: 6px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      .banner-left h1 {
+        font-size: 32px;
+      }
+      .advantage-grid {
+        grid-template-columns: 1fr;
+      }
+      .video-grid {
+        grid-template-columns: 1fr;
+      }
+      .news-grid {
+        grid-template-columns: 1fr;
+      }
+      .comment-wrap {
+        padding: 20px;
+      }
+      .window-body {
+        flex-direction: row;
+        flex-wrap: wrap;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- ======================== 导航栏 ======================== -->
+  <nav id="site-nav">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">
+        <span class="logo-icon">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+        <span class="brand-name">光映</span>
+      </a>
+      <div class="nav-menu">
+        <a href="#banner">首页</a>
+        <a href="#section-advantage">优势</a>
+        <a href="#section-video">精选视频</a>
+        <a href="#section-news">资讯</a>
+        <a href="#section-faq">FAQ</a>
+        <a href="#section-comment">留言</a>
+        <a href="#" class="btn-cta">立即下载</a>
+      </div>
+    </div>
+  </nav>
+  <!-- ======================== Banner区 ======================== -->
+  <section id="banner">
+    <div class="holo holo-1"></div>
+    <div class="holo holo-2"></div>
+    <div class="container banner-wrap">
+      <div class="banner-left">
+        <div class="float-tag"><span class="arrow">✦</span> 全新旗舰版正式发布</div>
+        <h1>高清视频播放器<br><span>光映旗舰版</span></h1>
+        <p class="sub-text">搭载新一代自研解码引擎，全面支持HD高质量片源。<br>流畅播放蓝光原盘、4K HDR超高清视频，还原电影质感。</p>
+        <div class="banner-tags">
+          <span class="pill">4K蓝光解码</span>
+          <span class="pill">HDR10+</span>
+          <span class="pill">杜比全景声</span>
+        </div>
+        <div class="banner-btns">
+          <button class="btn-main" onclick="alert('下载已开始')"><i class="fas fa-download" style="margin-right:6px"></i>免费下载</button>
+          <button class="btn-ghost" onclick="document.getElementById('section-advantage').scrollIntoView()">了解更多</button>
+        </div>
+      </div>
+      <div class="banner-right">
+        <div class="window-card">
+          <div class="window-header">
+            <span class="dot red"></span>
+            <span class="dot yellow"></span>
+            <span class="dot green"></span>
+            <span class="addr">app.guangying.com</span>
+          </div>
+          <div class="window-body">
+            <div class="win-col win-col-left">
+              <div class="app-icon"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+              <span class="app-name">光映播放器</span>
+              <span style="font-size:11px;color:#8b93a7">v4.0.0</span>
+            </div>
+            <div class="win-col win-col-mid">
+              <div class="ring-wrap">
+                <svg>
+                  <circle class="bg-ring" cx="55" cy="55" r="50" stroke-width="8" fill="none"></circle>
+                  <circle class="fg-ring" cx="55" cy="55" r="50" stroke-width="8" fill="none" stroke-dasharray="314" stroke-dashoffset="314"></circle>
+                </svg>
+                <div class="ring-text">
+                  <span class="val">92%</span>
+                  <span class="lbl">极速解码</span>
+                </div>
+              </div>
+            </div>
+            <div class="win-col win-col-right">
+              <div class="param">码率 <b>120Mbps</b></div>
+              <div class="param">帧率 <b>60fps</b></div>
+              <div class="param">延迟 <b>0.02s</b></div>
+              <div class="param">色深 <b>10bit</b></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ======================== 核心优势 ======================== -->
+  <section id="section-advantage">
+    <div class="container">
+      <div class="section-title">
+        <h2>开启极清观影新时代</h2>
+        <p>光映高清视频播放器，为极致视听而生</p>
+      </div>
+      <div class="advantage-grid">
+        <div class="advantage-card">
+          <div class="icon-box"><i class="fas fa-bolt"></i></div>
+          <h3>极速解码引擎</h3>
+          <p>自研多线程解码算法，蓝光原盘秒速开启，高码率视频流畅不卡顿。</p>
+        </div>
+        <div class="advantage-card">
+          <div class="icon-box"><i class="fas fa-display"></i></div>
+          <h3>超清画质增强</h3>
+          <p>AI画面增强技术，低清老片也能实时优化至接近4K的清晰细腻。</p>
+        </div>
+        <div class="advantage-card">
+          <div class="icon-box"><i class="fas fa-sync-alt"></i></div>
+          <h3>多端无缝同步</h3>
+          <p>电视、手机、电脑全平台覆盖，观影进度实时同步，跨设备续播。</p>
+        </div>
+        <div class="advantage-card">
+          <div class="icon-box"><i class="fas fa-shield-halved"></i></div>
+          <h3>安全隐私保障</h3>
+          <p>零广告无追踪，本地播放免联网，隐私数据万无一失。</p>
+        </div>
+        <div class="advantage-card">
+          <div class="icon-box"><i class="fas fa-closed-captioning"></i></div>
+          <h3>智能字幕匹配</h3>
+          <p>自动在线匹配字幕，支持多语种与AI翻译，外挂字幕完美兼容。</p>
+        </div>
+        <div class="advantage-card">
+          <div class="icon-box"><i class="fas fa-file-video"></i></div>
+          <h3>万能格式支持</h3>
+          <p>BDMV、ISO、MKV、AVI等全格式通吃，无需转码即开即播。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ======================== 精选视频 ======================== -->
+  <section id="section-video">
+    <div class="container">
+      <div class="section-title">
+        <h2>精选<span style="color:var(--primary)">高分影视</span>推荐</h2>
+        <p>每一帧都是视觉盛宴，每一部都值得品味</p>
+      </div>
+      <div class="video-grid">
+        <div class="video-card">
+          <div class="video-thumbnail" style="background:linear-gradient(135deg,#1a1a3e,#3b2f6f)">
+            <span class="tag-category"><i class="fas fa-film"></i> 剧情</span>
+            <div class="play-btn"><i class="fas fa-play"></i></div>
+            <span class="video-duration">02:18:30</span>
+          </div>
+          <div class="video-info">
+            <h3 class="video-title">《封神第一部：朝歌风云》4K HDR</h3>
+            <p class="video-desc">国产史诗级奇幻大片，IMAX特制拍摄，高码率版本完美呈现每一处细节。</p>
+            <div class="video-meta">
+              <span><i class="fas fa-eye"></i> 328万</span>
+              <span><i class="fas fa-thumbs-up"></i> 4.2万</span>
+            </div>
+            <div class="video-tags">
+              <span class="tag-video">4K HDR</span>
+              <span class="tag">IMAX</span>
+            </div>
+          </div>
+        </div>
+        <div class="video-card">
+          <div class="video-thumbnail" style="background:linear-gradient(135deg,#0b1a2a,#1e4a6f)">
+            <span class="tag-category"><i class="fas fa-film"></i> 科幻</span>
+            <div class="play-btn"><i class="fas fa-play"></i></div>
+            <span class="video-duration">02:53:00</span>
+          </div>
+          <div class="video-info">
+            <h3 class="video-title">《流浪地球2》IMAX Enhanced</h3>
+            <p class="video-desc">中国科幻电影里程碑之作，IMAX Enhanced认证片源，画质再跃升。</p>
+            <div class="video-meta">
+              <span><i class="fas fa-eye"></i> 512万</span>
+              <span><i class="fas fa-thumbs-up"></i> 6.8万</span>
+            </div>
+            <div class="video-tags">
+              <span class="tag-video">IMAX Enhanced</span>
+              <span class="tag">蓝光原盘</span>
+            </div>
+          </div>
+        </div>
+        <div class="video-card">
+          <div class="video-thumbnail" style="background:linear-gradient(135deg,#1a0a0a,#4a1e1e)">
+            <span class="tag-category"><i class="fas fa-film"></i> 历史</span>
+            <div class="play-btn"><i class="fas fa-play"></i></div>
+            <span class="video-duration">03:00:12</span>
+          </div>
+          <div class="video-info">
+            <h3 class="video-title">《奥本海默》黑白vs数字画质对比</h3>
+            <p class="video-desc">诺兰的胶片美学，黑白版与数字版细节差异全解析。</p>
+            <div class="video-meta">
+              <span><i class="fas fa-eye"></i> 167万</span>
+              <span><i class="fas fa-thumbs-up"></i> 2.1万</span>
+            </div>
+            <div class="video-tags">
+              <span class="tag-video">画质解析</span>
+              <span class="tag">胶片</span>
+            </div>
+          </div>
+        </div>
+        <div class="video-card">
+          <div class="video-thumbnail" style="background:linear-gradient(135deg,#0a1a1a,#1e4a4a)">
+            <span class="tag-category"><i class="fas fa-film"></i> 科幻</span>
+            <div class="play-btn"><i class="fas fa-play"></i></div>
+            <span class="video-duration">02:46:00</span>
+          </div>
+          <div class="video-info">
+            <h3 class="video-title">《沙丘2》IMAX画幅分析</h3>
+            <p class="video-desc">维伦纽瓦的视觉奇观，IMAX全画幅版本观影体验深度解读。</p>
+            <div class="video-meta">
+              <span><i class="fas fa-eye"></i> 243万</span>
+              <span><i class="fas fa-thumbs-up"></i> 3.5万</span>
+            </div>
+            <div class="video-tags">
+              <span class="tag-video">IMAX</span>
+              <span class="tag">沙丘</span>
+            </div>
+          </div>
+        </div>
+        <div class="video-card">
+          <div class="video-thumbnail" style="background:linear-gradient(135deg,#0a1020,#1e3050)">
+            <span class="tag-category"><i class="fas fa-film"></i> 爱情</span>
+            <div class="play-btn"><i class="fas fa-play"></i></div>
+            <span class="video-duration">03:14:00</span>
+          </div>
+          <div class="video-info">
+            <h3 class="video-title">《泰坦尼克号》4K修复版细节赏析</h3>
+            <p class="video-desc">经典爱情巨制，4K修复版船体细节与色彩还原深度解析。</p>
+            <div class="video-meta">
+              <span><i class="fas fa-eye"></i> 168万</span>
+              <span><i class="fas fa-thumbs-up"></i> 2.8万</span>
+            </div>
+            <div class="video-tags">
+              <span class="tag-video">4K修复</span>
+              <span class="tag">经典</span>
+            </div>
+          </div>
+        </div>
+        <div class="video-card">
+          <div class="video-thumbnail" style="background:linear-gradient(135deg,#0a1a30,#1a4a6a)">
+            <span class="tag-category"><i class="fas fa-film"></i> 科幻</span>
+            <div class="play-btn"><i class="fas fa-play"></i></div>
+            <span class="video-duration">03:12:00</span>
+          </div>
+          <div class="video-info">
+            <h3 class="video-title">《阿凡达：水之道》高帧率评测</h3>
+            <p class="video-desc">卡梅隆的革新之作，48帧高帧率版与24帧版对比体验。</p>
+            <div class="video-meta">
+              <span><i class="fas fa-eye"></i> 387万</span>
+              <span><i class="fas fa-thumbs-up"></i> 5.1万</span>
+            </div>
+            <div class="video-tags">
+              <span class="tag-video">48帧</span>
+              <span class="tag">高帧率</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ======================== 相关资讯 ======================== -->
+  <section id="section-news">
+    <div class="container">
+      <div class="section-title">
+        <h2>相关资讯</h2>
+        <p>影视行业动态与深度解析</p>
+        <div style="width:60px;height:3px;background:var(--primary);border-radius:3px;margin:16px auto 0"></div>
+      </div>
+      <div class="news-grid" id="newsGrid">
+        <!-- 动态生成 -->
+      </div>
+    </div>
+  </section>
+  <!-- ======================== FAQ ======================== -->
+  <section id="section-faq">
+    <div class="container">
+      <div class="section-title">
+        <h2>常见问题解答</h2>
+        <p>关于高清视频播放器的一切</p>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item open">
+          <div class="faq-q"><i class="fas fa-sliders-h"></i> 高清视频播放器为什么比普通播放器更还原导演创作意图？<span class="faq-toggle">+</span></div>
+          <div class="faq-a">
+            <p>专业色彩管理遵循DCI-P3色彩空间标准，还原调色师本意</p>
+            <p>支持动态元数据HDR10+，每一帧独立优化亮度与对比度</p>
+            <p>12bit色深输出减少色彩断层，展现细腻的天空与肤色过渡</p>
+            <p>低蓝光护眼模式，长时间观影有效减轻视觉疲劳</p>
+            <p>暗部细节增强算法，暗场景保留更多画面信息，贴近影院投射效果</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q"><i class="fas fa-compact-disc"></i> 用高清播放器观看蓝光原盘和在线流媒体画质差距有多大？<span class="faq-toggle">+</span></div>
+          <div class="faq-a">
+            <p>蓝光原盘平均码率35-50Mbps，流媒体仅8-15Mbps，细节差异明显</p>
+            <p>蓝光保留DTS-HD MA无损音轨，流媒体多为有损压缩格式</p>
+            <p>蓝光色彩采样为4:2:0 10bit，流媒体部分为8bit压缩</p>
+            <p>动态场景下高码率可避免马赛克和拖影，动作大片差距显著</p>
+            <p>专业播放器支持蓝光菜单导航，保留导演剪辑版和花絮内容</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q"><i class="fas fa-tachometer-alt"></i> 高清视频播放器的运动补偿功能看24帧电影会奇怪吗？<span class="faq-toggle">+</span></div>
+          <div class="faq-a">
+            <p>运动补偿会插帧至60Hz，导致肥皂剧效应，改变电影质感</p>
+            <p>多数电影爱好者建议关闭此功能，保留原始24帧影院感</p>
+            <p>观看球赛、游戏演示时运动补偿能显著减少拖影</p>
+            <p>高端播放器支持智能场景识别，自动切换插帧策略</p>
+            <p>最新AI补帧技术能区分人物与背景，减少画面失真</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q"><i class="fas fa-film"></i> 为什么高清播放器处理老电影修复版噪点时表现不同？<span class="faq-toggle">+</span></div>
+          <div class="faq-a">
+            <p>老电影的胶片颗粒是画质的一部分，过度降噪会损失细节</p>
+            <p>优秀播放器采用3D动态降噪，只在时域上消除噪声而不损害纹理</p>
+            <p>部分修复版采用AI算法重建细节，但可能导致塑料感</p>
+            <p>播放器自带噪点调节功能，让用户手动控制降噪强度</p>
+            <p>好的解码算法能保留颗粒质感同时去除杂色，接近影院胶片放映效果</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q"><i class="fas fa-star"></i> Dolby Vision和HDR10+哪个更值得关注？<span class="faq-toggle">+</span></div>
+          <div class="faq-a">
+            <p>Dolby Vision采用12bit色深和动态元数据，理论峰值高达10000尼特</p>
+            <p>HDR10+是三星主导的开放标准，采用动态元数据，但色深为10bit</p>
+            <p>Dolby Vision拥有影院级亮度映射算法，暗场表现更细腻</p>
+            <p>杜比生态深入好莱坞制作流程，多数大片后期母版为杜比视界制作</p>
+            <p>播放器双格式支持是旗舰标配，结合片源选择对应最佳格式</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q"><i class="fas fa-volume-up"></i> 高清播放器的音频输出能真正还原电影院声音效果吗？<span class="faq-toggle">+</span></div>
+          <div class="faq-a">
+            <p>解码Dolby Atmos时，播放器输出基于对象的音频元数据</p>
+            <p>配合7.1.4全景声系统，头顶声道还原雨滴、直升机等三维音效</p>
+            <p>DTS:X Pro能根据房间配置自动优化扬声器布局</p>
+            <p>高端播放器内置独立音频DAC，支持Hi-Res 192kHz/24bit输出</p>
+            <p>专业影音室校准时，播放器可生成各频段测试音辅助设备调试</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ======================== 评论留言 ======================== -->
+  <section id="section-comment">
+    <div class="container">
+      <div class="section-title">
+        <h2>用户声音</h2>
+        <p>来自影迷的真实体验</p>
+        <div style="width:60px;height:3px;background:var(--primary);border-radius:3px;margin:16px auto 0"></div>
+      </div>
+      <div class="comment-wrap">
+        <div class="comment-form-col">
+          <div class="form-card">
+            <input type="text" placeholder="你的昵称" maxlength="16">
+            <textarea placeholder="写下你对本站剧集、功能的看法与建议..."></textarea>
+            <button class="submit-btn"><i class="fas fa-arrow-up"></i> 发布留言</button>
+          </div>
+        </div>
+        <div class="comment-list-col" id="commentList">
+          <!-- JS动态生成 -->
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ======================== 页脚 ======================== -->
+  <footer id="site-footer">
+    <div class="container">
+      <p>© 2026 光映高清视频播放器 · 让每一帧都惊艳</p>
+      <p>本站提供的所有影视资源均来自互联网采集，版权归原著作方所有。</p>
+      <p class="beian">冀ICP备00000000号-1</p>
+    </div>
+  </footer>
+  <!-- ======================== 结构化数据 ======================== -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [{
+        "@type": "FAQPage",
+        "mainEntity": [{
+          "@type": "Question",
+          "name": "高清视频播放器为什么比普通播放器更还原导演创作意图？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "专业色彩管理遵循DCI-P3色彩空间标准，支持动态元数据HDR10+，12bit色深输出减少色彩断层，低蓝光护眼模式减轻视觉疲劳，暗部细节增强算法在暗场景中保留更多画面信息。"
+          }
+        }, {
+          "@type": "Question",
+          "name": "用高清播放器观看蓝光原盘和在线流媒体画质差距有多大？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "蓝光原盘平均码率35-50Mbps，流媒体仅8-15Mbps；蓝光保留DTS-HD MA无损音轨，色彩采样为4:2:0 10bit；动态场景下高码率可避免马赛克和拖影；专业播放器支持蓝光菜单导航。"
+          }
+        }, {
+          "@type": "Question",
+          "name": "高清视频播放器的运动补偿功能看24帧电影会奇怪吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "运动补偿会插帧至60Hz导致肥皂剧效应，多数电影爱好者建议关闭此功能，观看球赛等运动场景时能显著减少拖影，高端播放器支持智能场景识别自动切换插帧策略。"
+          }
+        }, {
+          "@type": "Question",
+          "name": "为什么高清视频播放器处理老电影修复版噪点时表现不同？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "老电影的胶片颗粒是画质的一部分，过度降噪会损失细节。优秀播放器采用3D动态降噪，只在时域上消除噪声而不损害纹理，同时保留颗粒质感去除杂色。"
+          }
+        }, {
+          "@type": "Question",
+          "name": "Dolby Vision和HDR10+哪个更值得关注？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Dolby Vision采用12bit色深和动态元数据，理论峰值10000尼特；HDR10+是三星主导的开放标准，采用动态元数据但色深为10bit。杜比生态深入好莱坞制作流程，多数大片后期母版为杜比视界制作。"
+          }
+        }, {
+          "@type": "Question",
+          "name": "高清播放器的音频输出能真正还原电影院声音效果吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "解码Dolby Atmos时播放器输出基于对象的音频元数据，配合7.1.4全景声系统可还原三维音效。高端播放器内置独立音频DAC，支持Hi-Res 192kHz/24bit输出，可生成测试音辅助设备调试。"
+          }
+        }]
+      }, {
+        "@type": "VideoObject",
+        "name": "光映高清视频播放器精选影视推荐",
+        "description": "精选高分影视作品，4K HDR高码率播放，每一帧都是视觉盛宴。",
+        "thumbnailUrl": "https://example.com/video-thumb.jpg",
+        "uploadDate": "2026-02-20",
+        "duration": "PT2H18M",
+        "interactionStatistic": {
+          "@type": "InteractionCounter",
+          "interactionType": { "@type": "WatchAction" },
+          "userInteractionCount": 3280000
+        }
+      }, {
+        "@type": "Article",
+        "headline": "4K修复版经典影片重映背后：数字修复技术如何让老片焕新",
+        "description": "数字修复技术让经典老片以4K画质重登大银幕，本文深入解析修复流程与技术进步。",
+        "datePublished": "2026-02-15",
+        "author": { "@type": "Organization", "name": "光映影视" }
+      }]
+    }
+  </script>
+  <!-- ======================== JavaScript ======================== -->
+  <script>
+    // =========== 粒子背景 ===========
+    (function() {
+      var canvas = document.createElement('canvas');
+      canvas.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:0.4';
+      document.body.appendChild(canvas);
+      var ctx = canvas.getContext('2d');
+      var particles = [];
+      function resize() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      window.addEventListener('resize', resize);
+      resize();
+      for (var i = 0; i < 60; i++) {
+        particles.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          vx: (Math.random() - 0.5) * 0.4,
+          vy: (Math.random() - 0.5) * 0.4,
+          r: Math.random() * 2 + 0.5,
+          a: Math.random() * 0.5 + 0.1
+        });
+      }
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach(function(p) {
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+          if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(109,94,244,' + p.a + ')';
+          ctx.fill();
+        });
+        requestAnimationFrame(draw);
+      }
+      draw();
+    })();
+    // =========== 环形仪表盘动画 ===========
+    (function() {
+      var ring = document.querySelector('.fg-ring');
+      if (ring) {
+        setTimeout(function() {
+          ring.style.strokeDashoffset = '25';
+        }, 200);
+      }
+    })();
+    // =========== FAQ手风琴交互 ===========
+    document.querySelectorAll('.faq-item').forEach(function(item) {
+      var q = item.querySelector('.faq-q');
+      q.addEventListener('click', function() {
+        var isOpen = item.classList.contains('open');
+        document.querySelectorAll('.faq-item').forEach(function(i) {
+          i.classList.remove('open');
+        });
+        if (!isOpen) {
+          item.classList.add('open');
+        }
+      });
+    });
+    // =========== 资讯日期动态生成 ===========
+    (function() {
+      var newsData = [{
+        title: '4K修复版经典影片重映背后：数字修复技术如何让老片焕新',
+        desc: '从胶片扫描到AI修复，4K数字修复技术让经典老片以全新画质重回大银幕。'
+      }, {
+        title: '观影新姿势：从客厅到影院，解读大屏观影的进化史',
+        desc: '从CRT电视到激光投影，家庭观影设备经历了怎样的升级革命？'
+      }, {
+        title: '高码率片源选择指南：原盘、Remux与Web-DL的区别',
+        desc: '同样是一部电影，不同片源版本在码率、画质、音轨上的差异到底有多大？'
+      }, {
+        title: '揭开HDR的神秘面纱：HDR10、Dolby Vision与HLG对比',
+        desc: '三种HDR格式各有何优势？如何根据片源选择最适合的播放方案？'
+      }, {
+        title: '24帧电影与高帧率之争：为什么电影仍是24fps的天下',
+        desc: '李安和卡梅隆都在探索高帧率，但为何影院主流依然是24帧？'
+      }, {
+        title: '流媒体时代，蓝光实体光盘为何依然不可替代',
+        desc: '蓝光光盘在音频质量、花絮内容、收藏价值上依旧无可替代。'
+      }];
+      var now = new Date(2026, 1, 20);
+      var dates = [];
+      for (var i = 0; i < 6; i++) {
+        var daysAgo = Math.floor(Math.random() * 80);
+        var d = new Date(now);
+        d.setDate(d.getDate() - daysAgo);
+        var month = String(d.getMonth() + 1).padStart(2, '0');
+        var day = String(d.getDate()).padStart(2, '0');
+        dates.push({
+          date: d.getFullYear() + '-' + month + '-' + day,
+          index: i,
+          ts: d.getTime()
+        });
+      }
+      dates.sort(function(a, b) { return b.ts - a.ts; });
+      var grid = document.getElementById('newsGrid');
+      var html = '';
+      dates.forEach(function(d) {
+        var item = newsData[d.index];
+        html += '<div class="news-card">' +
+          '<div class="news-date"><i class="fas fa-calendar-alt" style="margin-right:4px"></i>' + d.date + '</div>' +
+          '<h3 class="news-title">' + item.title + '</h3>' +
+          '<p class="news-desc">' + item.desc + '</p>' +
+          '<a href="#" class="news-link">查看详情 →</a>' +
+          '</div>';
+      });
+      grid.innerHTML = html;
+    })();
+    // =========== 评论动态生成 ===========
+    (function() {
+      var nicks = ['追剧小能手', '光影收藏家', '泡面观影指南', '蓝光狂热粉', '午夜场常客', '画质鉴定师', '剧组龙套王', '导演的小迷妹',
+        '看片不暂停', '沙发土豆', '高码率达人', '剧集考古员', 'IMAX死忠', '猫眼电影君', '弹幕护体侠', '立体声听众', '4K极客',
+        '老片修复专家', '字幕翻译官', '片源猎手', '混音爱好者', '静止画玩家', '帧率侦探', '胶片情怀党', 'Cinephile'
+      ];
+      var tags = ['热议', '理性', '热门', '观点', '精彩', '讨论', '催更', '好评'];
+      var comments = [
+        '真的吹爆这个播放器，4K蓝光原盘秒开，拖进度条也不卡！',
+        '终于找到一款能和斐讯N1相提并论的播放器了，解码能力太强了。',
+        '有没有人觉得这个HDR效果比之前的版本好了很多？暗部细节都能看见。',
+        '必须来聊聊，DTS音轨输出到功放完全没问题，音质特别棒。',
+        '从第一集追到现在，光映播放器陪我看了几百部电影了。',
+        '希望多上点经典老片，4K修复版真的太赞了。',
+      ];
+      var tagsIcon = ['fa-fire', 'fa-brain', 'fa-chart-line', 'fa-eye', 'fa-star', 'fa-comments', 'fa-clock', 'fa-thumbs-up'];
+      var list = document.getElementById('commentList');
+      var html = '';
+      var baseTime = new Date(2026, 1, 20).getTime();
+      var usedComments = new Set();
+      var total = 0;
+      while (total < 50) {
+        var nick = nicks[Math.floor(Math.random() * nicks.length)];
+        var tag = tags[Math.floor(Math.random() * tags.length)];
+        var tagI = tagsIcon[tags.indexOf(tag)];
+        var txt = comments[Math.floor(Math.random() * comments.length)];
+        if (usedComments.has(txt + '|' + nick)) continue;
+        usedComments.add(txt + '|' + nick);
+        var minutesAgo = Math.floor(Math.random() * 43200);
+        var ts = baseTime - minutesAgo * 60000;
+        var d = new Date(ts);
+        var dateStr = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2,
+          '0') + ' ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+        var likes = Math.floor(Math.random() * 999);
+        var replies = Math.floor(Math.random() * 50);
+        html += '<div class="comment-item" data-ts="' + ts + '">' +
+          '<div class="comment-head"><div class="avatar"><i class="fas fa-user"></i></div><span class="name">' + nick +
+          '</span><span class="time">' + dateStr + '</span></div>' +
+          '<div class="comment-tag"><i class="fas ' + tagI + '"></i> ' + tag + '</div>' +
+          '<div class="comment-text">' + txt + '</div>' +
+          '<div class="comment-actions"><span class="reply-btn"><i class="fas fa-reply"></i> 回复</span>' +
+          '<span><i class="fas fa-thumbs-up"></i> ' + likes + '</span>' +
+          '<span><i class="fas fa-comment"></i> ' + replies + '</span></div>' +
+          '</div>';
+        total++;
+      }
+      // 按时间倒序排列
+      var tempDiv = document.createElement('div');
+      tempDiv.innerHTML = html;
+      var items = Array.prototype.slice.call(tempDiv.querySelectorAll('.comment-item'));
+      items.sort(function(a, b) {
+        return parseInt(b.getAttribute('data-ts')) - parseInt(a.getAttribute('data-ts'));
+      });
+      items.forEach(function(item) {
+        list.appendChild(item);
+      });
+      // 底部提示
+      var loadMore = document.createElement('div');
+      loadMore.className = 'load-more';
+      loadMore.innerHTML = '<span>向下滑动查看更多留言</span><i class="fas fa-chevron-down"></i>';
+      list.appendChild(loadMore);
+    })();
+    // =========== 留言提交 ===========
+    document.querySelector('.submit-btn')?.addEventListener('click', function() {
+      var input = document.querySelector('.comment-form-col input');
+      var textarea = document.querySelector('.comment-form-col textarea');
+      if (!input.value.trim()) { alert('请填写昵称'); return; }
+      if (!textarea.value.trim()) { alert('请填写留言内容'); return; }
+      var d = new Date();
+      var dateStr = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2,
+          '0') + ' ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+      var item = document.createElement('div');
+      item.className = 'comment-item';
+      item.innerHTML = '<div class="comment-head"><div class="avatar"><i class="fas fa-user"></i></div><span class="name">' +
+        input.value + '</span><span class="time">' + dateStr + '</span></div>' +
+        '<div class="comment-tag"><i class="fas fa-star"></i> 新留言</div>' +
+        '<div class="comment-text">' + textarea.value + '</div>' +
+        '<div class="comment-actions"><span class="reply-btn"><i class="fas fa-reply"></i> 回复</span>' +
+        '<span><i class="fas fa-thumbs-up"></i> 0</span><span><i class="fas fa-comment"></i> 0</span></div>';
+      var list = document.getElementById('commentList');
+      list.insertBefore(item, list.querySelector('.load-more'));
+      input.value = '';
+      textarea.value = '';
+      alert('留言发布成功！');
+    });
+    // =========== 滚动导航变色 ===========
+    window.addEventListener('scroll', function() {
+      var nav = document.getElementById('site-nav');
+      if (window.scrollY > 50) {
+        nav.style.background = 'rgba(8,10,18,0.95)';
+      } else {
+        nav.style.background = 'rgba(12,14,26,0.82)';
+      }
+    });
+    // =========== 平滑滚动 ===========
+    document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
+      anchor.addEventListener('click', function(e) {
+        var target = this.getAttribute('href');
+        if (target === '#') return;
+        var el = document.querySelector(target);
+        if (el) {
+          e.preventDefault();
+          el.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
